@@ -1,0 +1,373 @@
+[Baseline]
+config = configs/actionformer/thumos_i3d_3060.py
+checkpoint = exps/thumos/actionformer_i3d_3060/gpu1_id0/checkpoint/best.pth
+checkpoint_epoch = 14
+params = 29,251,612
+train_log = logs/baseline_train_20260508_144744.out.log
+test_log = logs/baseline_test_20260508_150653.out.log
+test_time_seconds = 189.34
+train_time_to_first_map = 2026-05-08 14:47:53 -> 2026-05-08 15:03:19 (~15m26s to epoch 14 best checkpoint; interrupted during slow fallback eval before NMS optimization)
+train_logged_peak_mem = 1217 MB
+nvidia_smi_observed_mem = ~3.7 GB during val/test
+mAP@0.3 = 80.95
+mAP@0.4 = 75.49
+mAP@0.5 = 65.97
+mAP@0.6 = 51.83
+mAP@0.7 = 33.18
+Avg mAP = 61.48
+
+[Baseline epoch 19 / final (20 training epochs)]
+note = max_epoch=20 uses zero-based epoch indexing in this run, so the final checkpoint file is epoch_19.pth
+config = configs/actionformer/thumos_i3d_3060.py
+checkpoint = exps/thumos/actionformer_i3d_3060/gpu1_id0/checkpoint/epoch_19.pth
+checkpoint_epoch = 19
+params = 29,251,612
+resume_from = exps/thumos/actionformer_i3d_3060/gpu1_id0/checkpoint/epoch_14.pth
+train_log = logs/baseline_resume14_train_20260508_200221.out.log
+test_log = logs/baseline_epoch19_final_test_20260508_201918.out.log
+test_time_seconds = 205.36
+train_resume_time = 2026-05-08 20:02:21 -> 2026-05-08 20:13:20
+train_logged_peak_mem = 1211 MB
+nvidia_smi_observed_mem = ~3.9 GB during resume train/val
+mAP@0.3 = 82.48
+mAP@0.4 = 76.80
+mAP@0.5 = 68.12
+mAP@0.6 = 55.10
+mAP@0.7 = 36.87
+Avg mAP = 63.87
+
+[Baseline best after 20 epochs]
+config = configs/actionformer/thumos_i3d_3060.py
+checkpoint = exps/thumos/actionformer_i3d_3060/gpu1_id0/checkpoint/best.pth
+checkpoint_epoch = 19
+params = 29,251,612
+test_log = logs/baseline_best_after20_test_20260508_201533.out.log
+test_time_seconds = 208.79
+mAP@0.3 = 82.48
+mAP@0.4 = 76.80
+mAP@0.5 = 68.12
+mAP@0.6 = 55.10
+mAP@0.7 = 36.87
+Avg mAP = 63.87
+
+[Liquid Adapter]
+config = configs/actionformer/thumos_i3d_liquid.py
+checkpoint = exps/thumos/actionformer_i3d_liquid/gpu1_id0/checkpoint/best.pth
+params = 29,780,508
+param_increase = 528,896
+param_increase_percent = 1.81%
+train_log = logs/liquid_train_20260508_230743.out.log
+train_time = 2026-05-08 23:07:43 -> 2026-05-08 23:36:29
+train_logged_peak_mem = 1229 MB
+nvidia_smi_observed_mem = ~3.6 GB during train, ~4.3 GB during final eval
+mAP@0.3 = 82.33
+mAP@0.4 = 78.12
+mAP@0.5 = 69.03
+mAP@0.6 = 54.80
+mAP@0.7 = 37.94
+Avg mAP = 64.44
+
+[Liquid Adapter best after 20 epochs]
+checkpoint = exps/thumos/actionformer_i3d_liquid/gpu1_id0/checkpoint/best.pth
+checkpoint_epoch = 19
+params = 29,780,508
+param_increase = 528,896
+param_increase_percent = 1.81%
+train_log = logs/liquid_train_20260508_230743.out.log
+test_log = logs/liquid_best_test_20260508_233812.out.log
+test_time_seconds = 196
+mAP@0.3 = 82.33
+mAP@0.4 = 78.12
+mAP@0.5 = 69.03
+mAP@0.6 = 54.80
+mAP@0.7 = 37.94
+Avg mAP = 64.44
+
+[Liquid Adapter epoch_19 final]
+checkpoint = exps/thumos/actionformer_i3d_liquid/gpu1_id0/checkpoint/epoch_19.pth
+checkpoint_epoch = 19
+params = 29,780,508
+param_increase = 528,896
+param_increase_percent = 1.81%
+test_log = logs/liquid_epoch19_final_test_20260508_234239.out.log
+test_time_seconds = 202
+mAP@0.3 = 82.33
+mAP@0.4 = 78.12
+mAP@0.5 = 69.03
+mAP@0.6 = 54.80
+mAP@0.7 = 37.94
+Avg mAP = 64.44
+
+[Baseline vs Liquid Adapter delta]
+baseline_avg_map = 63.87
+liquid_avg_map = 64.44
+delta_avg_map = +0.57
+delta_mAP@0.3 = -0.15
+delta_mAP@0.4 = +1.32
+delta_mAP@0.5 = +0.91
+delta_mAP@0.6 = -0.30
+delta_mAP@0.7 = +1.07
+
+[Conv Adapter best after 20 epochs]
+config = configs/actionformer/thumos_i3d_conv_adapter.py
+checkpoint = exps/thumos/actionformer_i3d_conv_adapter/gpu1_id0/checkpoint/best.pth
+checkpoint_epoch = 19
+params = 29,779,996
+param_increase = 528,384
+param_increase_percent = 1.81%
+train_log = logs/conv_adapter_train_20260509_000314.out.log
+test_log = logs/conv_adapter_best_test_20260509_003452.out.log
+test_time_seconds = 187
+train_time = 2026-05-09 00:03:14 -> 2026-05-09 00:33:05
+train_logged_peak_mem = 1223 MB
+nvidia_smi_observed_mem = ~3.6 GB during train, ~4.3 GB during eval
+mAP@0.3 = 82.50
+mAP@0.4 = 77.46
+mAP@0.5 = 69.19
+mAP@0.6 = 55.56
+mAP@0.7 = 38.77
+Avg mAP = 64.70
+
+[Conv Adapter epoch_19 final]
+config = configs/actionformer/thumos_i3d_conv_adapter.py
+checkpoint = exps/thumos/actionformer_i3d_conv_adapter/gpu1_id0/checkpoint/epoch_19.pth
+checkpoint_epoch = 19
+params = 29,779,996
+param_increase = 528,384
+param_increase_percent = 1.81%
+test_log = logs/conv_adapter_epoch19_final_test_20260509_003922.out.log
+test_time_seconds = 187
+mAP@0.3 = 82.50
+mAP@0.4 = 77.46
+mAP@0.5 = 69.19
+mAP@0.6 = 55.56
+mAP@0.7 = 38.77
+Avg mAP = 64.70
+
+[Baseline vs Conv Adapter delta]
+baseline_avg_map = 63.87
+conv_adapter_avg_map = 64.70
+delta_avg_map = +0.83
+delta_mAP@0.3 = +0.02
+delta_mAP@0.4 = +0.66
+delta_mAP@0.5 = +1.07
+delta_mAP@0.6 = +0.46
+delta_mAP@0.7 = +1.90
+
+[Conv Adapter vs Liquid Adapter delta]
+conv_adapter_avg_map = 64.70
+liquid_avg_map = 64.44
+delta_avg_map = +0.26
+delta_mAP@0.3 = +0.17
+delta_mAP@0.4 = -0.66
+delta_mAP@0.5 = +0.16
+delta_mAP@0.6 = +0.76
+delta_mAP@0.7 = +0.83
+
+[Liquid Adapter V2 best after 20 epochs]
+config = configs/actionformer/thumos_i3d_liquid_v2.py
+checkpoint = exps/thumos/actionformer_i3d_liquid_v2/gpu1_id0/checkpoint/best.pth
+checkpoint_epoch = 19
+params = 29,780,508
+param_increase = 528,896
+param_increase_percent = 1.81%
+train_log = logs/liquid_v2_train_20260509_130840.out.log
+test_log = logs/liquid_v2_best_test_20260509_134239.out.log
+test_time_seconds = 211
+train_time = 2026-05-09 13:08:40 -> 2026-05-09 13:41:11
+train_logged_peak_mem = 1228 MB
+nvidia_smi_observed_mem = ~2.9 GB during train, ~3.7 GB during eval
+mAP@0.3 = 81.70
+mAP@0.4 = 77.38
+mAP@0.5 = 68.77
+mAP@0.6 = 55.69
+mAP@0.7 = 38.66
+Avg mAP = 64.44
+
+[Liquid Adapter V2 epoch_19 final]
+config = configs/actionformer/thumos_i3d_liquid_v2.py
+checkpoint = exps/thumos/actionformer_i3d_liquid_v2/gpu1_id0/checkpoint/epoch_19.pth
+checkpoint_epoch = 19
+params = 29,780,508
+param_increase = 528,896
+param_increase_percent = 1.81%
+test_log = logs/liquid_v2_epoch19_final_test_20260509_134701.out.log
+test_time_seconds = 209
+mAP@0.3 = 81.70
+mAP@0.4 = 77.38
+mAP@0.5 = 68.77
+mAP@0.6 = 55.69
+mAP@0.7 = 38.66
+Avg mAP = 64.44
+
+[Baseline vs Liquid Adapter V2 delta]
+baseline_avg_map = 63.87
+liquid_v2_avg_map = 64.44
+delta_avg_map = +0.57
+delta_mAP@0.3 = -0.78
+delta_mAP@0.4 = +0.58
+delta_mAP@0.5 = +0.65
+delta_mAP@0.6 = +0.59
+delta_mAP@0.7 = +1.79
+
+[Liquid Adapter V2 vs Liquid Adapter delta]
+liquid_v2_avg_map = 64.44
+liquid_avg_map = 64.44
+delta_avg_map = +0.00
+delta_mAP@0.3 = -0.63
+delta_mAP@0.4 = -0.74
+delta_mAP@0.5 = -0.26
+delta_mAP@0.6 = +0.89
+delta_mAP@0.7 = +0.72
+
+[Liquid Adapter V2 vs Conv Adapter delta]
+liquid_v2_avg_map = 64.44
+conv_adapter_avg_map = 64.70
+delta_avg_map = -0.26
+delta_mAP@0.3 = -0.80
+delta_mAP@0.4 = -0.08
+delta_mAP@0.5 = -0.42
+delta_mAP@0.6 = +0.13
+delta_mAP@0.7 = -0.11
+
+[Liquid Adapter V2 lam_init=1 best after 20 epochs]
+config = configs/actionformer/thumos_i3d_liquid_v2_lam_pos1.py
+checkpoint = exps/thumos/actionformer_i3d_liquid_v2_lam_pos1/gpu1_id0/checkpoint/best.pth
+checkpoint_epoch = 19
+params = 29,780,508
+param_increase = 528,896
+param_increase_percent = 1.81%
+train_log = logs/liquid_v2_lam_pos1_train_20260509_140153.out.log
+test_log = logs/liquid_v2_lam_pos1_best_test_20260509_143440.out.log
+test_time_seconds = 217
+train_time = 2026-05-09 14:01:53 -> 2026-05-09 14:32:59
+train_logged_peak_mem = 1228 MB
+nvidia_smi_observed_mem = ~3.0 GB during train, ~3.8 GB during eval
+mAP@0.3 = 81.65
+mAP@0.4 = 77.13
+mAP@0.5 = 69.25
+mAP@0.6 = 55.90
+mAP@0.7 = 39.05
+Avg mAP = 64.60
+
+[Liquid Adapter V2 lam_init=1 epoch_19 final]
+config = configs/actionformer/thumos_i3d_liquid_v2_lam_pos1.py
+checkpoint = exps/thumos/actionformer_i3d_liquid_v2_lam_pos1/gpu1_id0/checkpoint/epoch_19.pth
+checkpoint_epoch = 19
+params = 29,780,508
+param_increase = 528,896
+param_increase_percent = 1.81%
+test_log = logs/liquid_v2_lam_pos1_epoch19_final_test_20260509_144035.out.log
+test_time_seconds = 218
+mAP@0.3 = 81.65
+mAP@0.4 = 77.13
+mAP@0.5 = 69.25
+mAP@0.6 = 55.90
+mAP@0.7 = 39.05
+Avg mAP = 64.60
+
+[Baseline vs Liquid Adapter V2 lam_init=1 delta]
+baseline_avg_map = 63.87
+liquid_v2_lam_init_1_avg_map = 64.60
+delta_avg_map = +0.73
+delta_mAP@0.3 = -0.83
+delta_mAP@0.4 = +0.33
+delta_mAP@0.5 = +1.13
+delta_mAP@0.6 = +0.80
+delta_mAP@0.7 = +2.18
+
+[Liquid Adapter V2 lam_init=1 vs Liquid Adapter V2 lam_init=0 delta]
+liquid_v2_lam_init_1_avg_map = 64.60
+liquid_v2_lam_init_0_avg_map = 64.44
+delta_avg_map = +0.16
+delta_mAP@0.3 = -0.05
+delta_mAP@0.4 = -0.25
+delta_mAP@0.5 = +0.48
+delta_mAP@0.6 = +0.21
+delta_mAP@0.7 = +0.39
+
+[Liquid Adapter V2 lam_init=1 vs Conv Adapter delta]
+liquid_v2_lam_init_1_avg_map = 64.60
+conv_adapter_avg_map = 64.70
+delta_avg_map = -0.10
+delta_mAP@0.3 = -0.85
+delta_mAP@0.4 = -0.33
+delta_mAP@0.5 = +0.06
+delta_mAP@0.6 = +0.34
+delta_mAP@0.7 = +0.28
+
+[Liquid Adapter V2 lam_init=-1 best after 20 epochs]
+config = configs/actionformer/thumos_i3d_liquid_v2_lam_neg1.py
+checkpoint = exps/thumos/actionformer_i3d_liquid_v2_lam_neg1/gpu1_id0/checkpoint/best.pth
+checkpoint_epoch = 19
+params = 29,780,508
+param_increase = 528,896
+param_increase_percent = 1.81%
+train_log = logs/liquid_v2_lam_neg1_train_20260509_151003.out.log
+test_log = logs/liquid_v2_lam_neg1_best_test_20260509_154459.out.log
+test_time_seconds = 208
+train_time = 2026-05-09 15:10:03 -> 2026-05-09 15:41:50
+train_logged_peak_mem = 1228 MB
+nvidia_smi_observed_mem = not recorded
+mAP@0.3 = 82.06
+mAP@0.4 = 77.85
+mAP@0.5 = 69.17
+mAP@0.6 = 55.00
+mAP@0.7 = 37.66
+Avg mAP = 64.35
+
+[Liquid Adapter V2 lam_init=-1 epoch_19 final]
+config = configs/actionformer/thumos_i3d_liquid_v2_lam_neg1.py
+checkpoint = exps/thumos/actionformer_i3d_liquid_v2_lam_neg1/gpu1_id0/checkpoint/epoch_19.pth
+checkpoint_epoch = 19
+params = 29,780,508
+param_increase = 528,896
+param_increase_percent = 1.81%
+test_log = logs/liquid_v2_lam_neg1_epoch19_final_test_20260509_154954.out.log
+test_time_seconds = 208
+mAP@0.3 = 82.06
+mAP@0.4 = 77.85
+mAP@0.5 = 69.17
+mAP@0.6 = 55.00
+mAP@0.7 = 37.66
+Avg mAP = 64.35
+
+[Baseline vs Liquid Adapter V2 lam_init=-1 delta]
+baseline_avg_map = 63.87
+liquid_v2_lam_init_neg1_avg_map = 64.35
+delta_avg_map = +0.48
+delta_mAP@0.3 = -0.42
+delta_mAP@0.4 = +1.05
+delta_mAP@0.5 = +1.05
+delta_mAP@0.6 = -0.10
+delta_mAP@0.7 = +0.79
+
+[Liquid Adapter V2 lam_init=-1 vs Liquid Adapter V2 lam_init=0 delta]
+liquid_v2_lam_init_neg1_avg_map = 64.35
+liquid_v2_lam_init_0_avg_map = 64.44
+delta_avg_map = -0.09
+delta_mAP@0.3 = +0.36
+delta_mAP@0.4 = +0.47
+delta_mAP@0.5 = +0.40
+delta_mAP@0.6 = -0.69
+delta_mAP@0.7 = -1.00
+
+[Liquid Adapter V2 lam_init=-1 vs Liquid Adapter V2 lam_init=1 delta]
+liquid_v2_lam_init_neg1_avg_map = 64.35
+liquid_v2_lam_init_1_avg_map = 64.60
+delta_avg_map = -0.25
+delta_mAP@0.3 = +0.41
+delta_mAP@0.4 = +0.72
+delta_mAP@0.5 = -0.08
+delta_mAP@0.6 = -0.90
+delta_mAP@0.7 = -1.39
+
+[Liquid Adapter V2 lam_init=-1 vs Conv Adapter delta]
+liquid_v2_lam_init_neg1_avg_map = 64.35
+conv_adapter_avg_map = 64.70
+delta_avg_map = -0.35
+delta_mAP@0.3 = -0.44
+delta_mAP@0.4 = +0.39
+delta_mAP@0.5 = -0.02
+delta_mAP@0.6 = -0.56
+delta_mAP@0.7 = -1.11

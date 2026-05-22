@@ -1,0 +1,12 @@
+flowchart LR
+    A["THUMOS14 I3D Features<br/>2048 x T"] --> B["ActionFormer Projection<br/>2048 -> 512"]
+    B --> C["FPNIdentity<br/>Multi-scale Temporal Features"]
+    C --> D["Temporal Adapter"]
+    D --> E["ActionFormer Head"]
+    E --> F["Classification + Boundary Regression"]
+
+    subgraph AdapterVariants["Adapter Variants"]
+        D1["Conv Adapter<br/>out = x + gate * local"]
+        D2["Liquid v1<br/>out = alpha*x + (1-alpha)*gate*local"]
+        D3["Liquid v2<br/>out = x + 2(1-alpha)*gate*local"]
+    end
